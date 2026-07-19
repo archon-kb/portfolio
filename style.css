@@ -1,0 +1,430 @@
+/* ============================================================
+   Портфолио-документ: экран = стопка листов А4, печать = чистый PDF.
+   Палитра: холодный монохром + глубокий синий акцент.
+   Шрифты: Manrope (заголовки) + IBM Plex Sans (текст), кириллица.
+   ============================================================ */
+
+:root {
+  --paper: #ffffff;
+  --bg: #e9ebee;
+  --ink: #17191d;
+  --ink-2: #3a4048;
+  --ink-3: #5a616b;
+  --line: #d8dbe0;
+  --line-soft: #e6e8ec;
+  --accent: #1c3a5e;
+  --accent-soft: #eef2f7;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  padding: 40px 16px 64px;
+}
+
+h1, h2, h3 { font-family: "Manrope", "IBM Plex Sans", sans-serif; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+strong { font-weight: 600; }
+
+/* ---------- Лист А4 ---------- */
+
+.sheet {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto 28px;
+  padding: 18mm 16mm;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgba(23, 30, 40, 0.07), 0 8px 28px rgba(23, 30, 40, 0.09);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Номер листа (только экран, мелко) */
+.sheet::after {
+  content: attr(data-page);
+  position: absolute;
+  bottom: 7mm;
+  right: 16mm;
+  font-size: 10px;
+  color: var(--ink-3);
+  font-family: var(--mono);
+}
+
+/* ---------- Титул ---------- */
+
+.title-sheet { justify-content: space-between; }
+
+.title-head { padding-top: 22mm; }
+
+.title-kicker {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+  margin-bottom: 22px;
+}
+
+.title-mission {
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+  max-width: 152mm;
+  margin-bottom: 34px;
+}
+
+.title-anchors {
+  border-top: 1px solid var(--line);
+  padding-top: 0;
+  list-style: none;
+}
+
+.title-anchors li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 14.5px;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.title-anchors .a-key {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  min-width: 34mm;
+}
+
+.contacts {
+  border-top: 2px solid var(--ink);
+  padding-top: 14px;
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.contacts div { font-size: 13px; }
+
+.contacts .c-label {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-3);
+  margin-bottom: 2px;
+}
+
+.placeholder { color: var(--ink-3); }
+
+/* ---------- Общие блоки листов ---------- */
+
+.sheet-title {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.005em;
+  margin-bottom: 6px;
+}
+
+.sheet-lede {
+  font-size: 13px;
+  color: var(--ink-3);
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.prose p { margin-bottom: 14px; max-width: 168mm; }
+.prose p:last-child { margin-bottom: 0; }
+
+/* ---------- О себе ---------- */
+
+.about p { font-size: 15px; line-height: 1.6; margin-bottom: 18px; }
+.about .about-lead { font-size: 16.5px; font-weight: 500; }
+
+/* ---------- Карта кейсов ---------- */
+
+.case-index { list-style: none; margin-bottom: 26px; }
+
+.case-index li { border-bottom: 1px solid var(--line-soft); }
+
+.case-index a {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 14px;
+  padding: 13px 4px;
+  color: var(--ink);
+  align-items: baseline;
+}
+
+.case-index a:hover { background: var(--accent-soft); text-decoration: none; }
+
+.case-index .ci-num {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.case-index .ci-name { display: block; font-weight: 700; font-size: 15px; }
+
+.case-index .ci-sub { display: block; font-size: 13px; color: var(--ink-2); margin-top: 3px; }
+
+.principles { margin-top: auto; }
+
+.principles h3 {
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  padding-top: 16px;
+  border-top: 2px solid var(--ink);
+}
+
+.principles-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+
+.principles-grid h4 { font-size: 13.5px; font-weight: 700; margin-bottom: 5px; color: var(--accent); }
+
+.principles-grid p { font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
+
+/* ---------- Кейс ---------- */
+
+.case-head { margin-bottom: 18px; }
+
+.case-num {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.case-title {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.case-block { margin-bottom: 16px; break-inside: avoid; }
+
+.case-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.case-block p { margin-bottom: 9px; }
+.case-block p:last-child { margin-bottom: 0; }
+
+.case-block ul { margin: 4px 0 9px 18px; }
+.case-block li { margin-bottom: 4px; }
+
+.case-details {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  font-size: 12px;
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+
+.case-details .case-label { font-size: 10px; color: var(--ink-3); margin-bottom: 4px; }
+
+.note-mark { color: var(--ink-3); font-size: 12.5px; }
+
+/* ---------- Формулы ---------- */
+
+.formula {
+  font-family: var(--mono);
+  font-size: 14.5px;
+  color: var(--ink);
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  padding: 10px 14px;
+  margin: 10px 0 12px;
+  break-inside: avoid;
+}
+
+.formula .f-note {
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  margin-top: 5px;
+}
+
+.f-inline {
+  font-family: var(--mono);
+  font-size: 0.95em;
+  background: var(--accent-soft);
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+
+/* ---------- Таблица аудита ---------- */
+
+.audit-table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+
+.audit-table th {
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-3);
+  font-weight: 600;
+  padding: 0 10px 8px 0;
+  border-bottom: 2px solid var(--ink);
+}
+
+.audit-table td {
+  padding: 9px 10px 9px 0;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+  font-size: 13px;
+}
+
+.audit-table td.num {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  white-space: nowrap;
+  color: var(--accent);
+  font-weight: 600;
+  width: 34mm;
+}
+
+.audit-note { margin-top: 14px; font-size: 12px; color: var(--ink-3); }
+
+/* ---------- Наука ---------- */
+
+.thesis-card {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  margin-bottom: 24px;
+}
+
+.thesis-card summary {
+  cursor: pointer;
+  padding: 16px 18px;
+  list-style: none;
+  display: block;
+}
+
+.thesis-card summary::-webkit-details-marker { display: none; }
+
+.thesis-card summary:hover { background: var(--accent-soft); }
+
+.thesis-card .t-title { font-weight: 700; font-size: 15.5px; margin-bottom: 4px; }
+
+.thesis-card .t-meta { font-size: 12.5px; color: var(--ink-3); }
+
+.thesis-card .t-open {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: 8px;
+  display: inline-block;
+}
+
+.thesis-card[open] .t-open .t-closed-hint { display: none; }
+
+.thesis-body {
+  padding: 4px 18px 18px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.thesis-body p { font-size: 13.5px; margin: 12px 0 0; }
+
+.thesis-refs { font-size: 11.5px; color: var(--ink-3); margin-top: 16px; border-top: 1px solid var(--line-soft); padding-top: 10px; }
+.thesis-refs p { margin: 0 0 6px; font-size: 11.5px; }
+.thesis-refs ol { margin: 0 0 0 16px; }
+.thesis-refs li { margin-bottom: 3px; }
+
+.pub-list { list-style: none; }
+
+.pub-list li {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line-soft);
+  max-width: 168mm;
+}
+
+.pub-title { font-weight: 600; font-size: 14px; line-height: 1.4; }
+
+.pub-authors { font-size: 12.5px; color: var(--ink-3); margin-top: 3px; }
+
+.pub-note { font-size: 12px; color: var(--ink-3); margin-top: 14px; }
+
+/* ============================================================
+   ПЕЧАТЬ
+   ============================================================ */
+
+@page { size: A4; margin: 18mm 16mm; }
+
+@media print {
+  body { background: #fff; padding: 0; font-size: 13.5px; }
+
+  .sheet {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    display: block;
+    break-after: page;
+  }
+
+  .sheet:last-child { break-after: auto; }
+
+  .sheet::after { display: none; }
+
+  .title-head { padding-top: 30mm; }
+
+  .title-sheet { min-height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+
+  .case-block, .pub-list li, .audit-table tr { break-inside: avoid; }
+  .thesis-card { break-inside: auto; }
+  .thesis-card summary { break-after: avoid; }
+
+  a { color: inherit; }
+
+  .case-index a:hover, .thesis-card summary:hover { background: none; }
+
+  /* Тезисы: раскрыты в печатном PDF всегда (страховка к JS-обработчику beforeprint) */
+  .thesis-card::details-content { content-visibility: visible; display: block; }
+  .thesis-body { display: block; }
+  .thesis-card .t-open { display: none; }
+}
+
+/* ---------- Экран: узкие окна ---------- */
+
+@media screen and (max-width: 840px) {
+  body { padding: 16px 8px 40px; }
+  .sheet { width: 100%; min-height: 0; padding: 24px 20px; }
+  .principles-grid { grid-template-columns: 1fr; }
+  h1 { font-size: 34px; }
+  .title-head { padding-top: 8mm; }
+}
